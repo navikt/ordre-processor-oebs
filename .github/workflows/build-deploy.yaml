@@ -51,26 +51,9 @@ jobs:
         with:
           team: team-oebs
 
-  deploy-u1:
-    name: Deploy to u1
-    needs: build
-    if: github.event_name != 'pull_request' && github.ref_name == 'main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
-      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7
-        env:
-          CLUSTER: dev-gcp
-          RESOURCE: .nais/nais-u1.yaml
-          VAR: image=${{ needs.build.outputs.image }}
-
   deploy-t1:
     name: Deploy to t1
-    needs: [build, deploy-u1]
+    needs: [build]
     if: github.event_name != 'pull_request' && github.ref_name == 'main'
     runs-on: ubuntu-latest
     permissions:
