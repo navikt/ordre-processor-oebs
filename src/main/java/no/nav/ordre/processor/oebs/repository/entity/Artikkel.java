@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Entity
 @Getter
 @NoArgsConstructor
-@Table(name = "XXRTV_OE_DIGIHOT_ARTIKLER_STAGING", schema = "XXRTV")
+@Table(name = "XXRTV_OE_DIGIHOT_ART_STAGING", schema = "XXRTV")
 public class Artikkel {
 
     @Id
