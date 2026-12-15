@@ -14,7 +14,7 @@ public interface ArtikkelJpaRepository extends JpaRepository<Artikkel, String> {
     @Modifying
     @Transactional
     @Query(value = """
-            INSERT INTO XXRTV.XXRTV_OE_DIGIHOT_ARTIKLER_STAGING
+            INSERT INTO XXRTV.XXRTV_OE_DIGIHOT_ART_STAGING
             (KORRELASJONSID, ARTIKKELNUMMER, ANTALL, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE)
             VALUES (:korrelasjonsId, :artikkelNummer, :antall, 81760, CURRENT_TIMESTAMP, 81760, CURRENT_TIMESTAMP)
             """, nativeQuery = true)
